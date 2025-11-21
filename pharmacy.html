@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+
+        /* Footer  */
+
+        .footer {
+            background-color: blue;
+            width: auto;
+            height: auto;
+            font-family: Arial, sans-serif;
+            color: whitesmoke;
+            margin-top: 10px;
+            border-top: 1px solid #ddd;
+            border-radius: 10px;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: auto;
+            gap: 30px;
+        }
+
+        .footer-column {
+            flex: 1 1 200px;
+            margin: 20px;
+        }
+
+
+
+        .footer-column h4 {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column ul li a {
+            text-decoration: none;
+            color: whitesmoke;
+            font-size: 14px;
+            justify-content: space-around;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a i {
+            color: inherit;
+        }
+
+        /* Specific colors for social icons (optional) */
+        .social-icons a:nth-child(1) i {
+            color: rgb(242, 229, 229);
+        }
+
+        .social-icons a:nth-child(2) i {
+            color: rgb(242, 229, 229);
+        }
+
+        .social-icons a:nth-child(3) i {
+            color: rgb(242, 229, 229);
+        }
+
+        .social-icons a:nth-child(4) i {
+            color: rgb(242, 229, 229);
+        }
+
+        .social-icons a:nth-child(5) i {
+            color: rgb(242, 229, 229);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 15px;
+            color: whitesmoke;
+        }
+
+        .footer-bottom p {
+            color: rgb(180, 173, 173);
+        }
+
+        .footer-bottom a {
+            color: rgb(180, 173, 173);
+            text-decoration: underline;
+        }
+
+
+        .pharmacy-info {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+            font-weight: normal;  /* removes bold */
+            color: #8d8d8d;
+            margin: 20px;
+            margin-top: 160px;
+        }
+
+        .pharmacy-info p,
+        .pharmacy-info span {
+            margin: 3px;
+        }
+
+        .threeno {
+            color: black;
+        }
+
+        .soft-line {
+    height: 1px;
+    background-color: #dcdcdc; /* very light gray */
+    margin: 10px 20px;
+    border: none;
+    opacity: 0.6;
+}
+
+.bold-paragraph {
+    margin: 10px 20px;
+    font-weight: bold;
+    font-size: 17px;
+    color: black;
+    margin-left: 70px;
+}
+
+/* Dropdown Pharmacy*/
+
+.dropdown-wrapper {
+    margin-left: 70px;
+    width: 200px;
+    margin-left: 90px;
+}
+
+.dropdown-btn {
+    background: none;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #333;
+    padding: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dropdown-content {
+    display: none;
+    padding: 8px 0 8px 15px;
+    font-size: 14px;
+    color: #555;
+}
+
+.dropdown-content.active {
+    display: block;
+}
+
+
+
+.dropdown-btn i {
+    transition: transform 0.3s ease;
+}
+
+.dropdown-content.active ~ .dropdown-btn i,
+.dropdown-btn.active i {
+    transform: rotate(180deg);
+}
+
+.pharma-dropdown{
+    color: #8d8d8d;
+    font-size: 10px;
+}
+
+.pharma{
+    font-size: 14px;
+}
+
+
+.services-divider1{
+    width: 2px;
+    height: 40px;
+    margin-left: 100%;
+    background-color: #ccc;
+    color: #8d8d8d;
+    margin-top: 40px;
+}
+
+/* Dropdown then image tag */
+
+
+
+
+
+    </style>
+</head>
+
+<body>
+
+
+    <header class="navbar">
+        <div class="navbar-left">
+            <a href="#" class="logo">
+                <img src="./image/wall4.png" alt="Walmart Logo">
+            </a>
+
+            <div class="location-wrapper" id="locationToggle">
+                <i class="fa-solid fa-location-dot location-icon"></i>
+                <div class="location-text-block">
+                    <p class="location-text">How do you want your items?</p>
+                    <p class="location-subtext">Select a location to see options</p>
+                </div>
+                <i class="fa-solid fa-chevron-down arrow-icon"></i>
+
+                <div class="location-dropdown" id="locationDropdown">
+                    <div class="location-options">
+                        <div class="option">
+                            <img src="./image/d1.jpg" alt="Shipping">
+                            <p class="para"><b>Shipping</b></p>
+                        </div>
+                        <div class="option">
+                            <img src="./image/d2.jpg" alt="Pickup">
+                            <p class="para"><b>Pickup</b></p>
+                        </div>
+                        <div class="option">
+                            <img src="./image/d3.jpg" alt="Delivery">
+                            <p class="para"><b>Delevary</b></p>
+                        </div>
+                    </div>
+
+                    <div class="add-address-button">
+                        <button>Add Address</button>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+        <div class="navbar-center">
+            <div class="search-container">
+                <input type="text" class="search-bar" placeholder="Search for products">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+        </div>
+
+        <div class="cart-icon-wrapper">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="cart-info">
+                <span id="cart-items">0</span> items | ₹<span id="cart-total">0</span>
+            </span>
+        </div>
+
+        <!-- Favorites Dropdown -->
+        <div class="info-box" id="favoritesToggle">
+            <i class="heart fa-solid fa-heart info-icon"></i>
+            <div class="info-text">
+                <p class="info-main">Your Favorites</p>
+                <p class="info-sub">Save items you love</p>
+            </div>
+            <i class="fa-solid fa-chevron-down arrow-icon"></i>
+
+            <div class="info-dropdown" id="favoritesDropdown">
+                <a href="#">Wish List</a>
+                <a href="#">Saved for Later</a>
+                <a href="#">Recently Viewed</a>
+            </div>
+        </div>
+
+        <!-- SignIn Dropdown -->
+        <div class="info-box" id="dealsToggle">
+            <i class="signin fa-solid fa-user signin-icon"></i>
+            <div class="info-text">
+                <p class="info-main">Sign In</p>
+                <p class="info-sub"><b>Account</b></p>
+            </div>
+            <i class="fa-solid fa-chevron-down arrow-icon"></i>
+
+            <div class="info-dropdown" id="dealsDropdown">
+                <a href="#">Flash Sale</a>
+                <a href="#">Clearance</a>
+                <a href="#">Bundle Offers</a>
+            </div>
+        </div>
+    </header>
+
+
+
+    <!-- Department Dropdown -->
+    <div class="nav-section-wrapper">
+        <div class="nav-button-group">
+            <div class="department-dropdown" id="departmentToggle">
+                <button class="department-btn">
+                    <b>Departments</b> <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="department-dropdown-content" id="departmentDropdown">
+                    <a href="#">Electronics</a>
+                    <a href="#">Groceries</a>
+                    <a href="#">Home & Furniture</a>
+                    <a href="#">Clothing</a>
+                    <a href="#">Health & Beauty</a>
+                    <a href="#">Toys</a>
+                    <a href="#">Sports & Outdoors</a>
+                    <a href="#">Automotive</a>
+                    <a href="#">Books</a>
+                    <a href="#">Garden & Outdoor</a>
+                    <a href="#">Office Supplies</a>
+                    <a href="#">Jewelry</a>
+                    <a href="#">Music & Movies</a>
+                    <a href="#">Baby</a>
+                    <a href="#">Pet Supplies</a>
+                    <a href="#">Crafts & Sewing</a>
+                    <a href="#">Travel & Luggage</a>
+                    <a href="#">Video Games</a>
+                    <a href="#">Tools & Hardware</a>
+                    <a href="#">Industrial & Scientific</a>
+                </div>
+            </div>
+            <!-- Department Dropdown -->
+
+            <!-- Services Dropdown -->
+            <div class="services-dropdown" id="servicesToggle">
+                <button class="services-btn">
+                    <b>Services</b> <i class="fa-solid fa-chevron-down"></i>
+                </button>
+
+                <div class="services-dropdown-content" id="servicesDropdown">
+                    <a href="#">Pharmacy</a>
+                    <a href="#">Photo Center</a>
+                    <a href="#">Money Services</a>
+                    <a href="#">Auto Care Center</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                </div>
+            </div>
+            <!-- Services Dropdown -->
+
+            <div class="services-divider"></div>
+
+            <div class="horizontal-links">
+                <a href="pharmacy.html">Pharmacy Delivery</a>
+                <a href="index.html">Home</a>
+                <a href="#">Mothers Day</a>
+                <a href="beautyevent.html">The Beauty Event</a>
+                <a href="#">Fashion</a>
+                <a href="#">Patio & Garden</a>
+                <a href="electronics.html">Electronics</a>
+                <a href="#"></a>
+                <a href="#">Grocery</a>
+                <a href="#">Registry</a>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="pharmacy-info">
+        <p>Health & Wellness</p>
+        <span>/</span>
+        <p>Pharmacy</p>
+        <span>/</span>
+        <p class="threeno">Prescription Delivary</p>
+    </div>
+
+
+    <div class="soft-line"></div>
+
+
+    <div class="bold-paragraph">
+        <p>Health & wellness</p>
+    </div>
+    
+   <!-- Dropdown -->
+
+   <div class="dropdown-wrapper">
+    <div class="dropdown-section">
+        <button class="dropdown-btn" id="btnOne"><p class="pharma">Pharmacy</p> <i class="pharma-dropdown fa-solid fa-chevron-down"></i></button>
+        <div class="dropdown-content" id="dropdownOne">
+            <a href="">Dropdown content for One</a>
+            <a href="">Dropdown content for One</a>
+            <a href="">Dropdown content for One</a>
+            <a href="">Dropdown content for One</a>
+        </div>
+    </div>
+    <div class="soft-line1"></div>
+
+    <div class="dropdown-section">
+        <button class="dropdown-btn" id="btnTwo"><p class="pharma">Vision Center</p> <i class="pharma-dropdown fa-solid fa-chevron-down"></i></button>
+        <div class="dropdown-content" id="dropdownTwo">
+            <a href="">jadu</a>
+            <a href="">jadu</a>
+            <a href="">jadu</a>
+            <a href="">jadu</a>
+        </div>
+    </div>
+    <div class="soft-line1"></div>
+
+    <div class="dropdown-section">
+        <button class="dropdown-btn" id="btnThree"><p class="pharma">Insurance Services</p> <i class="pharma-dropdown fa-solid fa-chevron-down"></i></button>
+        <div class="dropdown-content" id="dropdownThree">
+            <a href="">jadu</a>
+            <a href="">jadu</a>
+            <a href="">jadu</a>
+            <a href="">jadu</a>
+            <a href="">jadu</a>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+    <script src="./demo.js"></script>
+</body>
+
+</html>

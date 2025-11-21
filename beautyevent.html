@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="./style.css">
+<style>
+   .full-width-box {
+    width: 100%;
+    background-color: rgb(194, 231, 138);
+    padding: 40px;
+    margin-top: 200px; 
+    text-align: center;
+    height: 80px;
+}
+
+/* Image slide */
+
+
+.slider-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    margin: 40px auto;
+    max-width: 1200px;
+}
+
+.image-slider {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Hide scrollbar for Firefox */
+}
+
+.image-slider::-webkit-scrollbar {
+    display: none; /* Hide scrollbar for Chrome, Safari */
+}
+
+.image-slider img {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    margin-right: 10px;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    font-size: 30px;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 30%;
+}
+
+.left-arrow {
+    left: 10px;
+}
+
+.right-arrow {
+    right: 10px;
+}
+
+
+.candle-row-section {
+            background-color: white;
+            padding: 40px 20px;
+            justify-content: space-around;
+
+        }
+
+        .candle-row-section p {
+            margin-left: 12px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .candle-heading {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-left: 10px;
+        }
+
+        .candle-row {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 20px;
+            justify-items: center;
+            align-items: start;
+        }
+
+        .candle-item {
+            text-align: center;
+            background: #fdfdfd;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease-in-out;
+            margin-top: 10px;
+            margin-left: 10px;
+        }
+
+        .candle-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .candle-item img {
+            width: 100px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .candle-rupee {
+            color: #0071ce;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .candle-description {
+            font-size: 13px;
+            color: #555;
+        }
+
+        .negative,
+        .positive {
+            background-color: yellowgreen;
+            border: 1px solid white;
+            height: 25px;
+            width: 25px;
+            cursor: pointer;
+        }
+
+
+
+</style>
+</head>
+<body>
+
+
+    <header class="navbar">
+        <div class="navbar-left">
+            <a href="#" class="logo">
+                <img src="./image/wall4.png" alt="Walmart Logo">
+            </a>
+
+            <div class="location-wrapper" id="locationToggle">
+                <i class="fa-solid fa-location-dot location-icon"></i>
+                <div class="location-text-block">
+                    <p class="location-text">How do you want your items?</p>
+                    <p class="location-subtext">Select a location to see options</p>
+                </div>
+                <i class="fa-solid fa-chevron-down arrow-icon"></i>
+
+                <div class="location-dropdown" id="locationDropdown">
+                    <div class="location-options">
+                        <div class="option">
+                            <img src="./image/d1.jpg" alt="Shipping">
+                            <p class="para"><b>Shipping</b></p>
+                        </div>
+                        <div class="option">
+                            <img src="./image/d2.jpg" alt="Pickup">
+                            <p class="para"><b>Pickup</b></p>
+                        </div>
+                        <div class="option">
+                            <img src="./image/d3.jpg" alt="Delivery">
+                            <p class="para"><b>Delevary</b></p>
+                        </div>
+                    </div>
+
+                    <div class="add-address-button">
+                        <button>Add Address</button>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+        <div class="navbar-center">
+            <div class="search-container">
+                <input type="text" class="search-bar" placeholder="Search for products">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+        </div>
+
+        <div class="cart-icon-wrapper">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="cart-info">
+                <span id="cart-items">0</span> items | ₹<span id="cart-total">0</span>
+            </span>
+        </div>
+
+        <!-- Favorites Dropdown -->
+        <div class="info-box" id="favoritesToggle">
+            <i class="heart fa-solid fa-heart info-icon"></i>
+            <div class="info-text">
+                <p class="info-main">Your Favorites</p>
+                <p class="info-sub">Save items you love</p>
+            </div>
+            <i class="fa-solid fa-chevron-down arrow-icon"></i>
+
+            <div class="info-dropdown" id="favoritesDropdown">
+                <a href="#">Wish List</a>
+                <a href="#">Saved for Later</a>
+                <a href="#">Recently Viewed</a>
+            </div>
+        </div>
+
+        <!-- SignIn Dropdown -->
+        <div class="info-box" id="dealsToggle">
+            <i class="signin fa-solid fa-user signin-icon"></i>
+            <div class="info-text">
+                <p class="info-main">Sign In</p>
+                <p class="info-sub"><b>Account</b></p>
+            </div>
+            <i class="fa-solid fa-chevron-down arrow-icon"></i>
+
+            <div class="info-dropdown" id="dealsDropdown">
+                <a href="#">Flash Sale</a>
+                <a href="#">Clearance</a>
+                <a href="#">Bundle Offers</a>
+            </div>
+        </div>
+    </header>
+
+
+
+    <!-- Department Dropdown -->
+    <div class="nav-section-wrapper">
+        <div class="nav-button-group">
+            <div class="department-dropdown" id="departmentToggle">
+                <button class="department-btn">
+                    <b>Departments</b> <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="department-dropdown-content" id="departmentDropdown">
+                    <a href="#">Electronics</a>
+                    <a href="#">Groceries</a>
+                    <a href="#">Home & Furniture</a>
+                    <a href="#">Clothing</a>
+                    <a href="#">Health & Beauty</a>
+                    <a href="#">Toys</a>
+                    <a href="#">Sports & Outdoors</a>
+                    <a href="#">Automotive</a>
+                    <a href="#">Books</a>
+                    <a href="#">Garden & Outdoor</a>
+                    <a href="#">Office Supplies</a>
+                    <a href="#">Jewelry</a>
+                    <a href="#">Music & Movies</a>
+                    <a href="#">Baby</a>
+                    <a href="#">Pet Supplies</a>
+                    <a href="#">Crafts & Sewing</a>
+                    <a href="#">Travel & Luggage</a>
+                    <a href="#">Video Games</a>
+                    <a href="#">Tools & Hardware</a>
+                    <a href="#">Industrial & Scientific</a>
+                </div>
+            </div>
+            <!-- Department Dropdown -->
+
+            <div class="services-dropdown" id="servicesToggle">
+                <button class="services-btn">
+                    <b>Services</b> <i class="fa-solid fa-chevron-down"></i>
+                </button>
+
+                <div class="services-dropdown-content" id="servicesDropdown">
+                    <a href="#">Pharmacy</a>
+                    <a href="#">Photo Center</a>
+                    <a href="#">Money Services</a>
+                    <a href="#">Auto Care Center</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                    <a href="#">Wireless Services</a>
+                </div>
+            </div>
+            <!-- Services Dropdown -->
+
+            <div class="services-divider"></div>
+
+            <div class="horizontal-links">
+                <a href="pharmacy.html">Pharmacy Delivery</a>
+                <a href="index.html">Home</a>
+                <a href="#">Mothers Day</a>
+                <a href="beautyevent.html">The Beauty Event</a>
+                <a href="#">Fashion</a>
+                <a href="#">Patio & Garden</a>
+                <a href="electronics.html">Electronics</a>
+                <a href="#">Own</a>
+                <a href="#">Grocery</a>
+                <a href="#">Register</a>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="full-width-box">
+        <h1>Welcome to cosmetics section</h1>
+        <p>Save big & get gorgeous, now–May 31.</p>
+    </div>
+    
+<!-- Image Slider -->
+
+<div class="slider-container">
+    <button class="arrow left-arrow" id="slideLeft">&#10094;</button>
+  
+    <div class="image-slider" id="imageSlider">
+      <img src="./image/b1.jpeg" alt="1">
+      <img src="./image/b2.jpg" alt="2">
+      <img src="./image/b3.jpg" alt="3">
+      <img src="./image/b4.jpg" alt="4">
+      <img src="./image/b12.jpg" alt="5">
+      <img src="./image/b5.jpg" alt="5">
+      <img src="./image/b6.jpg" alt="5">
+      <img src="./image/b7.jpg" alt="5">
+      <img src="./image/b8.jpg" alt="5">
+      <img src="./image/b9.jpg" alt="5">
+      <img src="./image/b10.jpg" alt="5">
+      <img src="./image/b11.jpg" alt="5">
+      <img src="./image/b12.jpg" alt="5">
+      <img src="./image/b13.jpg" alt="5">
+      <img src="./image/b14.jpg" alt="5">
+    </div>
+  
+    <button class="arrow right-arrow" id="slideRight">&#10095;</button>
+  </div>
+  
+<!-- Beauty Image section -->
+  <section class="candle-row-section">
+    <h2 class="candle-heading">Cosmetics Product</h2>
+    <p>Best Beayty Product,unique Product is available.</p>
+    <div class="candle-row">
+        <div class="candle-item">
+            <img src="./image/b1.jpeg" alt="Candle 1">
+            <p class="candle-rupee">₹149</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b2.jpg" alt="Candle 2">
+            <p class="candle-rupee">₹199</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b3.jpg" alt="Candle 3">
+            <p class="candle-rupee">₹179</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b4.jpg" alt="Candle 4">
+            <p class="candle-rupee">₹129</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b5.jpg" alt="Candle 5">
+            <p class="candle-rupee">₹249</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b6.jpg" alt="Candle 5">
+            <p class="candle-rupee">₹249</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b7.jpg" alt="Candle 5">
+            <p class="candle-rupee">₹249</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b8.jpg" alt="Candle 5">
+            <p class="candle-rupee">₹249</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b9.jpg" alt="Candle 5">
+            <p class="candle-rupee">₹249</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b10.jpg" alt="Candle 5">
+            <p class="candle-rupee">₹249</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b11.jpg" alt="Candle 5">
+            <p class="candle-rupee">₹249</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b12.jpg" alt="Candle 5">
+            <p class="candle-rupee">₹249</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b13.jpg" alt="Candle 5">
+            <p class="candle-rupee">₹249</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b14.jpg" alt="Candle 5">
+            <p class="candle-rupee">₹249</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b15.jpg" alt="Candle 5">
+            <p class="candle-rupee">₹249</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b16.jpg" alt="Candle 5">
+            <p class="candle-rupee">₹249</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b17.jpg" alt="Candle 5">
+            <p class="candle-rupee">₹249</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b18.jpg" alt="Candle 5">
+            <p class="candle-rupee">₹249</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b19.jpg" alt="Candle 5">
+            <p class="candle-rupee">₹249</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b20.jpg" alt="Candle 5">
+            <p class="candle-rupee">₹249</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b21.jpg" alt="Candle 5">
+            <p class="candle-rupee">₹249</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b22.jpg" alt="Candle 5">
+            <p class="candle-rupee">₹249</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b23.jpg" alt="Candle 5">
+            <p class="candle-rupee">₹249</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+        <div class="candle-item">
+            <img src="./image/b24.jpg" alt="Candle 5">
+            <p class="candle-rupee">₹249</p>
+            <div class="counter">
+                <button id="negative" class="negative">-</button>
+                <span id="count" class="count">0</span>
+                <button id="positive" class="positive">+</button>
+            </div>
+            <p class="candle-description">Classic Product is availavle – unique and lowcost.</p>
+        </div>
+</section>
+    
+ <!-- Footer Section -->
+ <footer class="footer">
+    <div class="footer-container">
+        <!-- Shop Departments -->
+        <div class="footer-column">
+            <h4>Shop Departments</h4>
+            <ul>
+                <li><a href="#">Grocery</a></li>
+                <li><a href="#">Electronics</a></li>
+                <li><a href="#">Home & Furniture</a></li>
+                <li><a href="#">Toys</a></li>
+                <li><a href="#">Fashion</a></li>
+            </ul>
+        </div>
+
+        <!-- Customer Service -->
+        <div class="footer-column">
+            <h4>Customer Service</h4>
+            <ul>
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Returns</a></li>
+                <li><a href="#">Track Orders</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Accessibility</a></li>
+            </ul>
+        </div>
+
+        <!-- About Us -->
+        <div class="footer-column">
+            <h4>About Us</h4>
+            <ul>
+                <li><a href="#">Our Company</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Investors</a></li>
+                <li><a href="#">Sustainability</a></li>
+            </ul>
+        </div>
+
+        <!-- Social Media -->
+        <div class="footer-column">
+            <h4>Stay Connected</h4>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook fa-lg"></i></a>
+                <a href="#"><i class="fab fa-twitter fa-lg"></i></a>
+                <a href="#"><i class="fab fa-instagram fa-lg"></i></a>
+                <a href="#"><i class="fab fa-youtube fa-lg"></i></a>
+                <a href="#"><i class="fab fa-pinterest fa-lg"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Info -->
+    <div class="footer-bottom">
+        <p>@2025 YourStore Inc. All rights reserved. |
+            <a href="#">Privacy Policy</a> |
+            <a href="#">Terms of Use</a>
+        </p>
+    </div>
+</footer>
+
+
+
+
+
+ <script>
+    document.getElementById('slideLeft').addEventListener('click', function () {
+    document.getElementById('imageSlider').scrollBy({ left: -300, behavior: 'smooth' });
+});
+
+document.getElementById('slideRight').addEventListener('click', function () {
+    document.getElementById('imageSlider').scrollBy({ left: 300, behavior: 'smooth' });
+});
+
+ </script>
+
+ <script src="./demo.js"></script>
+</body>
+</html>
